@@ -1,0 +1,38 @@
+# ---- 构建产物 ----
+build/
+*/build/
+**/build/
+.gradle/
+**/.gradle/
+local.properties
+
+# ---- 交付物（用 scripts/build-release.sh 现场生成，不入库）----
+*.apk
+!docs/**/*.apk
+
+# ---- 签名材料：绝对不要提交（泄露即可被人签出假冒包）----
+*.keystore
+*.jks
+signing.properties
+
+# ---- 引擎编译产物（体积大；用 gomobile bind 现场生成）----
+engine/pitch.aar
+engine/pitch-sources.jar
+engine/pitchdemo.exe
+engine/*.exe
+
+# ---- 测试音频（可用 engine/gen_vocal_wav.py 重新生成）----
+engine/vocal_*.wav
+
+# ---- IDE / 系统 ----
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---- 日志与临时文件 ----
+*.log
+*.tmp
+
+# ---- 本地工作数据（会话记忆、缓存）----
+.workbuddy/
